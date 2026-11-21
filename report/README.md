@@ -20,7 +20,7 @@
 
 使用 `mkdocs.yml` 配置网站名称、Material 主题及页面导航，并通过 `requirements.txt` 管理依赖。
 
-![项目结构与配置](images/2-1.png)(images/2-2.png)
+![项目结构与配置](images/2-1.png)![项目结构与配置](images/2-2.png)
 
 ### 2.3 本地构建或预览
 
@@ -60,7 +60,7 @@ https://egg1000-cpu.github.io/xcw_homework/
 
 网站能够正常打开，首页、关于、使用指南、API 参考四个页面均可通过导航访问。
 
-![网站访问](images/6-1.png)(images/6-2.png)(images/6-3.png)(images/6-4.png)
+![网站访问](images/6-1.png)![网站访问](images/6-2.png)![网站访问](images/6-3.png)![网站访问](images/6-4.png)
 
 ### 2.7 第二次推送与自动更新验证
 
@@ -71,7 +71,7 @@ https://egg1000-cpu.github.io/xcw_homework/
 * **对应提交链接：** https://github.com/egg1000-cpu/xcw_homework/commit/276c0868456eb28be5d50a3d9dcc3fd6430f659b
 * **对应 Actions 运行链接：** https://github.com/egg1000-cpu/xcw_homework/actions/runs/44895987315
 
-![第二次自动部署](images/7-1.png)(images/7-2.png)
+![第二次自动部署](images/7-1.png)![第二次自动部署](images/7-2.png)
 
 ![网站更新结果](images/7-3.png)
 
