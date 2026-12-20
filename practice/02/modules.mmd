@@ -1,0 +1,30 @@
+flowchart LR
+  P0["telemetry"]
+  P1["schema"]
+  P2["chord"]
+  P3["tui"]
+  P4["codemode"]
+  P5["mcp"]
+  P6["ai"]
+  P7["durable"]
+  P8["env"]
+  P9["agent"]
+  P10["coding-agent"]
+  P2 --> P0
+  P2 --> P1
+  P6 --> P0
+  P6 --> P1
+  P7 --> P0
+  P7 --> P1
+  P7 --> P2
+  P7 --> P4
+  P7 --> P6
+  P8 --> P2
+  P8 --> P7
+  P9 --> P1
+  P9 --> P6
+  P10 --> P3
+  P10 --> P4
+  P10 --> P5
+  P10 --> P6
+  P10 --> P9
