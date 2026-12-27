@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    participant U as 用户
+    participant C as 交互与会话层
+    participant A as Agent 执行层
+    participant I as 模型请求层
+    participant M as DeepSeek 服务
+    participant R as 本地 read 工具
+    U->>C: 提交读取 handoff.txt 的指令
+    C->>C: onSubmit → onInputCallback
+    C->>C: getUserInput → session.prompt
+    Note over C,A: agent-session.ts 中 _preparePrompt → _startRun
+    C->>A: this.agent.prompt(messages)
+    A->>A: runPromptMessages → runAgentLoop
+    Note over A: agent-loop.ts 中 runLoop 调用 streamAssistantResponse
+    rect rgb(235,244,255)
+    A->>I: 第 1 轮 streamFunction
+    I->>M: client.chat.completions.create
+    M-->>I: toolUse 请求 read
+    I-->>A: toolCall 包含文件名
+    end
+    A->>A: executeToolCalls → validateToolArguments
+    A->>R: prepared.tool.execute
+    R->>R: resolveReadPathAsync
+    Note over R: selectLinesFromStream<br/>readLocalFileChunks<br/>fsOpen → handle.createReadStream
+    R-->>A: 两行文本
+    A->>A: currentContext.messages.push(result)
+    rect rgb(232,248,240)
+    A->>I: 第 2 轮 streamFunction
+    I->>M: 携带工具调用和结果再次请求
+    M-->>I: 返回待办和完整命令
+    I-->>A: 流式回复
+    end
+    A-->>C: message_update 和 message_end
+    Note over C: session.subscribe → handleEvent<br/>updateContent → requestRender
+    C-->>U: 显示含 xcw-0987 的启动命令

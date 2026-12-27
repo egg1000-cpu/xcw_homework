@@ -1,0 +1,18 @@
+flowchart TB
+    S["A 已结束：Pi 已读取交接单并回答<br/>启动命令包含 xcw-0987"]
+    S --> L1["B1 恢复旧会话<br/>退出后在原目录加 -c 启动"]
+    S --> R1["B2 新建会话<br/>输入 /new"]
+    L1 --> L2["SessionManager.continueRecent<br/>查找并打开最近的会话文件"]
+    R1 --> R2["handleClearCommand<br/>调用 runtimeHost.newSession"]
+    L2 --> L3["buildSessionContext 恢复历史<br/>包括 A 的请求、工具结果和回答"]
+    R2 --> R3["新的聊天历史为空<br/>不继承 A 的读文件结果"]
+    L3 --> L4["输入相同的 README 起草请求<br/>要求仅用已有信息，禁止调用工具"]
+    R3 --> R4["输入相同的 README 起草请求<br/>要求仅用已有信息，禁止调用工具"]
+    L4 --> L5["发给模型：恢复的历史和本次问题<br/>1 轮模型调用，0 次工具调用"]
+    R4 --> R5["发给模型：本次问题，无 A 的历史<br/>1 轮模型调用，0 次工具调用"]
+    L5 --> L6["写出完整启动命令<br/>npm run demo -- --profile xcw-0987"]
+    R5 --> R6["说明缺少交接单内容<br/>请用户提供启动命令"]
+    classDef old fill:#eaf3ff,stroke:#346099,color:#122341
+    classDef fresh fill:#eaf8f2,stroke:#277458,color:#13382f
+    class L1,L2,L3,L4,L5,L6 old
+    class R1,R2,R3,R4,R5,R6 fresh
